@@ -306,6 +306,16 @@ public class RedisUtils {
     }
 
     /**
+     * 通过 LLEN 查询列表元素数量，不读取列表元素内容。
+     *
+     * @param key 缓存的键值
+     * @return 列表元素数量，键不存在时返回 0
+     */
+    public static int getCacheListSize(final String key) {
+        return CLIENT.getList(key).size();
+    }
+
+    /**
      * 获得缓存的list对象(范围)
      *
      * @param key  缓存的键值
@@ -367,6 +377,16 @@ public class RedisUtils {
     }
 
     /**
+     * 通过 SCARD 查询集合成员数量，不读取集合成员内容。
+     *
+     * @param key 缓存的键值
+     * @return 集合成员数量，键不存在时返回 0
+     */
+    public static int getCacheSetSize(final String key) {
+        return CLIENT.getSet(key).size();
+    }
+
+    /**
      * 缓存Map
      *
      * @param key     缓存的键值
@@ -401,6 +421,16 @@ public class RedisUtils {
     public static <T> Map<String, T> getCacheMap(final String key) {
         RMap<String, T> rMap = CLIENT.getMap(key);
         return rMap.readAllMap();
+    }
+
+    /**
+     * 通过 HLEN 查询哈希字段数量，不读取哈希字段内容。
+     *
+     * @param key 缓存的键值
+     * @return 哈希字段数量，键不存在时返回 0
+     */
+    public static int getCacheMapSize(final String key) {
+        return CLIENT.getMap(key).size();
     }
 
     /**
