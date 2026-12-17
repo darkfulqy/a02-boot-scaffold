@@ -22,10 +22,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * 使用独立测试 Redis，并在单独的 JVM 中运行，隔离 RedisUtils 的静态客户端。
+ * 手动集成测试。请将示例端口换成独立测试 Redis 的实际端口。
+ * 本类会设置 SpringUtils 的静态 BeanFactory，RedisUtils 也会缓存客户端，
+ * 因此不要与其他测试共用 JVM。
  * <pre>
- * mvn -pl :a02-spring-boot-starter-redis -am -Dtest=RedisCollectionSizeIT
- *     -Dsurefire.failIfNoSpecifiedTests=false -Da02.test.redisPort=6379 test
+ * mvn -pl :a02-spring-boot-starter-redis -am -Dtest=RedisCollectionSizeIT \
+ *     -DforkCount=1 -DreuseForks=false -Dsurefire.failIfNoSpecifiedTests=false \
+ *     -Da02.test.redisPort=16379 test
  * </pre>
  */
 @EnabledIfSystemProperty(named = "a02.test.redisPort", matches = "[0-9]+")
