@@ -1,0 +1,14 @@
+Redis server v=7.4.7 sha=00000000:1 malloc=libc bits=64 build=b4f7d23a1a1e57fb
+N	operation	command	request_bytes	reply_bytes
+100	list-all	LRANGE	48	7106
+100	list-count	LLEN	31	6
+100	set-all	SMEMBERS	33	7106
+100	set-count	SCARD	30	6
+100	map-all	HGETALL	34	8606
+100	map-count	HLEN	31	6
+10000	list-all	LRANGE	48	710008
+10000	list-count	LLEN	31	8
+10000	set-all	SMEMBERS	33	710008
+10000	set-count	SCARD	30	8
+10000	map-all	HGETALL	34	860008
+10000	map-count	HLEN	31	8
